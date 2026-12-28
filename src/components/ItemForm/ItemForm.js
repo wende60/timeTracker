@@ -8,6 +8,7 @@ import ItemList from '../ItemList/ItemList.js';
 class ItemForm extends PureComponent {
     constructor(props) {
         super(props);
+        this.inputElement = React.createRef();
         this.state = {
             error: false,
             displayInput: false
@@ -38,10 +39,10 @@ class ItemForm extends PureComponent {
 
     sender = e => {
         e.preventDefault();
-        const str = this.refs.inputElement.value;
+        const str = this.inputElement.current.value;
         if (str) {
             this.props.buttonClick(str);
-            this.refs.inputElement.value = '';
+            this.inputElement.current.value = '';
             this.setState({displayInput: false})
         } else {
             this.setState({error: true})
@@ -77,7 +78,7 @@ class ItemForm extends PureComponent {
                         <input
                             type="text"
                             placeholder={this.getString('placeholder')}
-                            ref="inputElement"
+                            ref={this.inputElement}
                             onFocus={this.resetError} />
                         <button>{this.getString('button')}</button>
                         {this.state.error &&

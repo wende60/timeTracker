@@ -204,4 +204,4 @@ const timesHelper = {
     }
 };
 
-module.exports = timesHelper;
+export default timesHelper;
