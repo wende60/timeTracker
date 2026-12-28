@@ -1,18 +1,27 @@
 timeTracker
 -----------------------
 
-Based on Electron + Webpack + React + Sass + pouchdb.
+Time tracking app for the Mac, based on Electron 45, React 19, Sass and PouchDB 9, built with webpack 5.
+
 Features:
 - add or select a customer
 - add or select a project for a selected customer
 - press the time button to start and stop a time record
 - edit time record if you need to correct it
 - see overview of all time records for a customer / project
-- export project's time records to a cvs file
+- export project's time records to a csv file
 - select between german and english language
-- select date and time formt (dd.mm.yyy hh:mm 24h, yyyy/dd/mm hh:mm 12h, yyyy-mm-dd hh:mm 24h)
+- select date and time format (dd.mm.yyyy hh:mm 24h, yyyy/dd/mm hh:mm 12h, yyyy-mm-dd hh:mm 24h)
 
 Feel free to give feedback to the phrases as i am no native english speaker... feel free to give feedback anyways ;)
+
+UPDATES 2026
+- moved to Electron 45, webpack 5, Babel 8, React 19 and PouchDB 9
+- runs natively on Apple Silicon and Intel Macs, macOS 13 or later
+- window has no access to node anymore, csv export uses preload.js
+- fix: closing the window changed the end time of a record which was already finished by leaving the time view
+- fix: opening the edit view before the projects were loaded crashed the view
+- clicking the dock icon reopens a closed window
 
 UPDATES 2020
 - fixed a bug that occured while filtering for a month in the overview page
@@ -22,12 +31,6 @@ UPDATES 2019
 - remove callbacks with async-await
 - add PropTypes
 - localization (language and formats)
-
-UPDATES 2026
-- moved to Electron 45, webpack 5, Babel 8, React 19 and PouchDB 9
-- runs natively on Apple Silicon and Intel Macs, macOS 13 or later
-- window has no access to node anymore, csv export uses preload.js
-- fix: closing the window changed the end time of a record which was already finished by leaving the time view
 
 Install on a Mac
 -----------------------
