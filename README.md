@@ -55,7 +55,7 @@ TODOS:
 - add linter
 - add tests
 
-A Mac-build can be downloaded from here: http://timetracker.wendenburg.de/download/TimeTracker.app.zip
+A Mac-build can be downloaded from here: https://wendenburg.de/download/TimeTracker.app.zip
 
 Select a project
 -----------------------
