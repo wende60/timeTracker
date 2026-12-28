@@ -19,11 +19,10 @@ class TimeView extends PureComponent {
         }
 
         pouchDB.init();
-        this.displayGetTimes();
     }
 
-    componentWillMount() {
-        this.setState(this.state);
+    componentDidMount() {
+        this.displayGetTimes();
     }
 
     createNewTimeRecord = async(mode, useCallback = true) => {
@@ -50,7 +49,7 @@ class TimeView extends PureComponent {
         useCallback && this.displayGetTimes();
     }
 
-    updateTimeRecord = (id, start, end, customerId, customerName, projectId, projectName) => {
+    updateTimeRecord = async(id, start, end, customerId, customerName, projectId, projectName) => {
         const timeRecord = createTimeRecord(
             id,
             start,
@@ -61,7 +60,7 @@ class TimeView extends PureComponent {
             projectName
         );
 
-        pouchDB.updateItem(timeRecord);
+        await pouchDB.updateItem(timeRecord);
         this.displayGetTimes();
     }
 

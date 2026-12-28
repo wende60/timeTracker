@@ -8,6 +8,8 @@ import formats from '../../config/formats.js';
 class UserView extends PureComponent {
     constructor(props) {
         super(props);
+        this.selectedLanguage = React.createRef();
+        this.selectedFormat = React.createRef();
         this.state = {
             language: props.language,
             format: props.format
@@ -15,13 +17,13 @@ class UserView extends PureComponent {
     }
 
     handleLanguageChange = () => {
-        const language = this.refs['selectedLanguage'].value || false;
+        const language = this.selectedLanguage.current.value || false;
         this.setState({ language })
         this.props.changeHandler(language, this.state.format);
     };
 
     handleFormatChange = () => {
-        const format = this.refs['selectedFormat'].value || false;
+        const format = this.selectedFormat.current.value || false;
         this.setState({ format })
         this.props.changeHandler(this.state.language, format);
     };
@@ -55,7 +57,7 @@ class UserView extends PureComponent {
                     <h2>{translate(this.context, 'selectLanguage')}</h2>
                     <select
                         defaultValue={this.props.language}
-                        ref='selectedLanguage'
+                        ref={this.selectedLanguage}
                         onChange={this.handleLanguageChange}>
                         {this.getOptions(this.getLanguages())}
                     </select>
@@ -63,7 +65,7 @@ class UserView extends PureComponent {
                     <h2>{translate(this.context, 'selectedFormat')}</h2>
                     <select
                         defaultValue={this.props.format}
-                        ref='selectedFormat'
+                        ref={this.selectedFormat}
                         onChange={this.handleFormatChange}>
                         {this.getOptions(this.getFormats())}
                     </select>

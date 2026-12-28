@@ -9,20 +9,21 @@ class TimeButton extends PureComponent {
             buttonDown: false,
             timeRunner: false
         }
-
-        // make sure timeRunner stores an end-time when window is closed
-        window.addEventListener('beforeunload', e => {
-            if (this.state.timeRunner) {
-                this.props.buttonClick('end', false);
-            }
-        });
     }
 
-    componentWillMount() {
-        this.setState(this.state);
+    componentDidMount() {
+        // make sure timeRunner stores an end-time when window is closed
+        window.addEventListener('beforeunload', this.storeEndTime);
     }
 
     componentWillUnmount() {
+        // without removing the listener, closing the window later
+        // would overwrite the end-time of an already finished record
+        window.removeEventListener('beforeunload', this.storeEndTime);
+        this.storeEndTime();
+    }
+
+    storeEndTime = () => {
         if (this.state.timeRunner) {
             this.props.buttonClick('end', false);
         }

@@ -11,14 +11,16 @@ timesHelper.init();
 class TimesFilter extends PureComponent {
     constructor(props) {
         super(props);
+        this.selectedYear = React.createRef();
+        this.selectedMonth = React.createRef();
         this.state = {
             year: false
         }
     }
 
     handleFilterChange = e => {
-        const year = this.refs['selectedYear'].value || false;
-        const month = this.refs['selectedMonth'].value || false;
+        const year = this.selectedYear.current.value || false;
+        const month = this.selectedMonth.current.value || false;
         this.setState({ year });
 
         let startDate = false;
@@ -37,7 +39,7 @@ class TimesFilter extends PureComponent {
             // endDate mus be the last second of the day in order not to exclude records during the last day
             endDate = timesHelper.createDateFromParts(year, endMonth, lastDayOfMonth, 23, 59, 59);
         } else {
-            this.refs['selectedMonth'].selectedIndex = 0;
+            this.selectedMonth.current.selectedIndex = 0;
         }
 
         this.props.timesFilterChange(startDate, endDate);
@@ -87,13 +89,13 @@ class TimesFilter extends PureComponent {
                 <div>{translate(this.context, 'filterTimes')}</div>
                 <form>
                     <select
-                        ref='selectedYear'
+                        ref={this.selectedYear}
                         onChange={this.handleFilterChange}>
                             {this.getOptions(this.getYears())}
                     </select>
                     <select
                         className={monthClass}
-                        ref='selectedMonth'
+                        ref={this.selectedMonth}
                         onChange={this.handleFilterChange}
                         disabled={!this.state.year}>
                             {this.getOptions(this.getMonths())}

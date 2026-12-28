@@ -25,11 +25,10 @@ class ManageView extends PureComponent {
         }
 
         pouchDB.init();
-        this.displayCustomerTimes(queryTimesCustomer(this.props.customerId));
     }
 
-    componentWillMount() {
-        this.setState(this.state);
+    componentDidMount() {
+        this.displayCustomerTimes(queryTimesCustomer(this.props.customerId));
     }
 
     getQueryForState() {

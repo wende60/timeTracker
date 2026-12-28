@@ -41,11 +41,11 @@ class Home extends PureComponent {
         }, DEFAULT_STATE);
 
         pouchDB.init();
-        this.getStoredState();
     }
 
     componentDidMount() {
         this.props.changeLanguage(this.state.language);
+        this.getStoredState();
     }
 
     componentDidUpdate(_prevProps, prevState) {
@@ -84,12 +84,17 @@ class Home extends PureComponent {
     setStateCustomer = async(item) => {
         const customer = await pouchDB.findItemById(item);
         const customerId = customer ? customer._id : null;
+        const response = await pouchDB.findItems(queryProjects(customerId));
+        const projects = response ? response.docs : null;
+
+        // set customer and projects at once, the edit view needs both
         this.setState({
             customerId,
             customer,
+            projects,
+            project: null,
             error: false
         });
-        this.setStateProjects();
     }
 
     setStateProjects = async() => {

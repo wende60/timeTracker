@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import ReactDom from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import './styles/global.scss';
 import Home from './components/Home/Home.js';
 import LocalizationContext from './context/LocalizationContext';
@@ -39,4 +39,4 @@ class App extends PureComponent {
     }
 };
 
-ReactDom.render(<App/>, document.getElementById('react-root'));
+createRoot(document.getElementById('react-root')).render(<App/>);

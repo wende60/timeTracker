@@ -2,16 +2,13 @@ import timesHelper from './timesHelper.js';
 import { createCompareString } from './customersHelper.js';
 import translate from './translate.js';
 
-const isElectron = process.env.NODE_ENV === 'electron' ? true : false;
-let ipcRenderer = false;
-if (isElectron) {
-    ipcRenderer = require('electron').ipcRenderer;
-}
+// provided by preload.js, not available in the web environment
+const electronApi = window.electronApi;
 
 const CSV = ';';
 
 export const exportTimes = (customer, projectData, phrases, format) => e => {
-    if (ipcRenderer) {
+    if (electronApi) {
         timesHelper.init(format);
         timesHelper.resetTotal();
 
@@ -50,8 +47,7 @@ export const exportTimes = (customer, projectData, phrases, format) => e => {
         const filecontentString = filecontent.join('\n');
 
         // send to main process
-        ipcRenderer.sendSync('synchronous-message',
-            {defaultPath: fileName, fileContent: filecontentString});
+        electronApi.saveCsv({ defaultPath: fileName, fileContent: filecontentString });
     } else {
         console.info('Export is not available in web environment');
     }

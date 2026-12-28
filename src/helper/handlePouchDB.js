@@ -4,6 +4,9 @@ pouchdb.plugin(pouchdbFind);
 
 export const DB_NAME = 'timeTrackerStore';
 
+// pouchdb-find returns only 25 documents if no limit is set
+const MAX_RESULTS = 1000000;
+
 const handlePouchDB = {
     init() {
         this.db = new pouchdb(DB_NAME);
@@ -35,7 +38,7 @@ const handlePouchDB = {
         const { fields, findParams } = findQuery;
         try {
             await this.db.createIndex({ index: { fields }});
-            const response = await this.db.find(findParams);
+            const response = await this.db.find({ limit: MAX_RESULTS, ...findParams });
             return response;
         } catch(error) {
             console.info('FIND_ITEMS_ERROR', error);
@@ -101,4 +104,4 @@ const handlePouchDB = {
     }
 }
 
-module.exports = handlePouchDB;
+export default handlePouchDB;
